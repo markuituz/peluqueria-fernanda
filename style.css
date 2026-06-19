@@ -1,0 +1,59 @@
+
+:root {
+    --chocolate: #5d3a24;
+    --cafe: #8b5e3c;
+    --crema: #fdfaf7;
+    --beige-suave: #f4ece4;
+    --borde: #dccfbf;
+    --texto-oscuro: #3e2719;
+    --texto-suave: #9c7c68;
+    --verde: #27ae60;
+    --rojo: #c0392b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--crema); color: var(--texto-oscuro); min-height: 100vh; padding-bottom: 40px; }
+
+header { background: white; text-align: center; padding: 25px 20px 15px; border-bottom: 3px solid var(--chocolate); }
+.main-logo { max-width: 150px; height: auto; margin-bottom: 5px; }
+.subtitulo { font-size: 11px; color: var(--cafe); font-style: italic; letter-spacing: 1px; }
+
+.menu { display: flex; justify-content: center; gap: 8px; padding: 12px; background: var(--beige-suave); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--borde); }
+.btn-nav { display: flex; flex-direction: column; align-items: center; background: white; border: 1px solid var(--borde); padding: 10px 5px; border-radius: 12px; color: var(--chocolate); cursor: pointer; font-size: 11px; flex: 1; font-weight: 600; }
+.btn-nav:hover { background: var(--chocolate); color: white; }
+
+main { max-width: 500px; margin: 0 auto; padding: 15px; }
+.card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(93, 58, 36, 0.08); margin-bottom: 15px; border: 1px solid var(--beige-suave); }
+.card h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 2px solid var(--beige-suave); padding-bottom: 10px; color: var(--chocolate); }
+
+.stats { display: flex; justify-content: space-around; margin-bottom: 15px; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.stat-num { display: block; font-size: 26px; font-weight: 800; color: var(--cafe); }
+.stat-label { font-size: 10px; color: var(--texto-suave); text-transform: uppercase; font-weight: bold; }
+
+.stat-mes-pasado { text-align: center; font-size: 14px; color: var(--cafe); font-weight: bold; margin-bottom: 15px; padding: 12px; background: var(--crema); border-radius: 12px; border: 1px solid var(--borde); }
+.stat-citas-total { text-align: center; font-size: 13px; color: var(--texto-suave); background: var(--crema); padding: 8px; border-radius: 10px; margin-bottom: 15px; border: 1px dashed var(--borde); }
+
+.campo { margin-bottom: 15px; position: relative; }
+.campo label { display: block; font-size: 11px; color: var(--cafe); margin-bottom: 5px; text-transform: uppercase; font-weight: bold; }
+input { width: 100%; background: var(--crema); border: 1px solid var(--borde); border-radius: 10px; padding: 14px; color: var(--texto-oscuro); outline: none; font-size: 16px; }
+input:focus { border-color: var(--chocolate); }
+
+#sugerenciasClientes { position: absolute; width: 100%; background: white; border: 2px solid var(--chocolate); border-radius: 10px; z-index: 50; display: none; list-style: none; margin-top: 5px; max-height: 200px; overflow-y: auto; }
+#sugerenciasClientes li { padding: 14px; cursor: pointer; border-bottom: 1px solid var(--beige-suave); color: var(--chocolate); }
+
+.item-lista { background: white; border: 1px solid var(--beige-suave); border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.info-lista { display: flex; flex-direction: column; gap: 2px; }
+.atencion-hora { font-size: 12px; color: var(--cafe); font-weight: bold; }
+.atencion-nombre { font-size: 16px; font-weight: bold; color: var(--chocolate); }
+.atencion-total { font-size: 14px; font-weight: bold; color: var(--cafe); }
+
+.acciones { display: flex; gap: 6px; }
+.btn-accion, .btn-check { background: var(--crema); border: 1px solid var(--borde); padding: 10px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; }
+.btn-check { color: var(--verde); }
+.btn-del { color: var(--rojo); }
+
+.btn-guardar { width: 100%; background: var(--chocolate); border: none; padding: 16px; border-radius: 15px; color: white; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 10px; }
+.btn-secundario { width: 100%; background: transparent; border: 2px solid var(--borde); padding: 12px; border-radius: 12px; color: var(--cafe); margin-top: 10px; cursor: pointer; }
+.hidden { display: none !important; }
+.empty-msg { text-align: center; color: var(--texto-suave); padding: 20px; font-size: 14px; }
