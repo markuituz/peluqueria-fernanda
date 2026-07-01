@@ -12,71 +12,56 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header>
     <img src="images/logo.png" alt="Peluquería Fernanda" class="main-logo">
     <p class="subtitulo">belleza que empodera, momentos que enamoran</p>
   </header>
-
   <nav class="menu">
     <button onclick="mostrarVista('inicio')" class="btn-nav">🏠<span>Inicio</span></button>
     <button onclick="prepararNuevaAtencion()" class="btn-nav">📋<span>Atención</span></button>
     <button onclick="mostrarVista('resumen')" class="btn-nav">📊<span>Resumen</span></button>
     <button onclick="mostrarVista('clientes')" class="btn-nav">👤<span>Clientes</span></button>
   </nav>
-
   <main>
-    
     <div id="inicio" class="vista">
       <div class="card">
         <h2>📅 Hoy (Pendientes)</h2>
         <div class="stats">
           <div class="stat"><span class="stat-num" id="hoyAtenciones">0</span><span class="stat-label">Citas</span></div>
-          <div class="stat"><span class="stat-num" id="hoyTotal">$0</span><span class="stat-label">Por Cobrar</span></div>
+          <div class="stat"><span class="stat-num" id="hoyTotal">$0</span><span class="stat-label">Caja</span></div>
         </div>
         <ul id="listaHoy"></ul>
       </div>
     </div>
-
-  
     <div id="resumen" class="vista hidden">
       <div class="card">
         <h2>📊 Resumen <span id="nombreMesActual"></span></h2>
         <div class="stats-grid">
           <div class="stat"><span class="stat-num" id="semanaTotal">$0</span><span class="stat-label">Semana</span></div>
-          <div class="stat"><span class="stat-num" id="mesTotal">$0</span><span class="stat-label">Total Mes</span></div>
+          <div class="stat"><span class="stat-num" id="mesTotal">$0</span><span class="stat-label">Mes</span></div>
         </div>
-        <div class="stat-mes-pasado">
-            Caja <span id="nombreMesPasado">...</span>: <span id="mesPasadoTotal">$0</span>
-        </div>
-        <div class="stat-citas-total">
-            <span id="resumenCitas">0</span> registros realizados este mes
-        </div>
+        <div class="stat-mes-pasado">Caja <span id="nombreMesPasado">...</span>: <span id="mesPasadoTotal">$0</span></div>
+        <div class="stat-citas-total"><span id="resumenCitas">0</span> registros este mes</div>
         <ul id="listaResumen"></ul>
       </div>
     </div>
-
-
     <div id="nueva-atencion" class="vista hidden">
       <div class="card">
         <h2 id="titulo-atencion">📋 Nueva Atención</h2>
         <input type="hidden" id="editAtencionId">
         <div class="campo">
           <label>Cliente</label>
-          <input id="buscarClienteInput" type="text" placeholder="Buscar o escribir nombre..." oninput="buscarClienteEnLista()">
+          <input id="buscarClienteInput" type="text" placeholder="Buscar nombre..." oninput="buscarClienteEnLista()">
           <ul id="sugerenciasClientes"></ul>
-          <input type="hidden" id="clienteIdSeleccionado">
-          <input type="hidden" id="clienteNombreSeleccionado">
+          <input type="hidden" id="clienteIdSeleccionado"><input type="hidden" id="clienteNombreSeleccionado">
         </div>
         <div class="campo"><label>Fecha y Hora</label><input id="fechaHoraInput" type="datetime-local"></div>
-        <div class="campo"><label>Servicio</label><input id="servicio" type="text" placeholder="Ej: Corte + Tinte"></div>
-        <div class="campo"><label>Total Cobrado ($)</label><input id="total" type="number" placeholder="0"></div>
+        <div class="campo"><label>Servicio</label><input id="servicio" type="text"></div>
+        <div class="campo"><label>Total Cobrado ($)</label><input id="total" type="number"></div>
         <button class="btn-guardar" onclick="guardarAtencion()">💾 Guardar Registro</button>
         <button class="btn-secundario" onclick="mostrarVista('inicio')">Cancelar</button>
       </div>
     </div>
-
-    <!-- CLIENTES -->
     <div id="clientes" class="vista hidden">
       <div class="card">
         <h2>👤 Mis Clientes</h2>
@@ -85,21 +70,18 @@
         <button class="btn-guardar" onclick="prepararNuevoCliente()">➕ Nuevo Cliente</button>
       </div>
     </div>
-
-    
     <div id="form-cliente" class="vista hidden">
       <div class="card">
         <h2 id="titulo-cliente">👤 Registro de Cliente</h2>
         <input type="hidden" id="editClienteId">
         <div class="campo"><label>Nombre Completo</label><input id="nombreCliente" type="text"></div>
         <div class="campo"><label>WhatsApp</label><input id="telCliente" type="tel"></div>
-        <div class="campo"><label>Notas Técnicas</label><input id="notasCliente" type="text" placeholder="Tintes, alergias..."></div>
+        <div class="campo"><label>Notas Técnicas</label><input id="notasCliente" type="text"></div>
         <button class="btn-guardar" onclick="guardarCliente()">💾 Guardar Cliente</button>
         <button class="btn-secundario" onclick="mostrarVista('clientes')">Cancelar</button>
       </div>
     </div>
   </main>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
   <script src="app.js"></script>
 </body>
